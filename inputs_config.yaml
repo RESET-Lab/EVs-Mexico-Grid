@@ -1,0 +1,20 @@
+ev_projections:
+  - usa
+  - row
+  - cfe
+  - inecc
+baseline_load_profiles:
+  - BAU
+  - R1
+  - R2
+input_directory:
+  inputs_full_lp_case/all_mexico_example
+output_directory:
+  outputs
+aggregate_national:
+  false
+
+# Reference timezone for load profile normalization.
+# Default: UTC-6 (Mexico City CST). Paper (Maldonado et al. 2024) uses UTC-6;
+# the "UTC-5" mentioned there is a typo (CDT, eliminated in Mexico Oct 2022).
+reference_timezone: "UTC-6"

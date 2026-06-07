@@ -1,0 +1,179 @@
+# Scenario definitions for EV Load Profile Analysis
+#
+# Scenarios 1-7 reproduce Table 2 from Maldonado et al., Energy Policy 2024.
+# Scenarios 8-10 extend Table 2 using the R2 (aggressive EE) baseline,
+# corresponding to Table S4 supplementary scenarios.
+#
+# Baseline load profiles:
+#   BAU — Business as usual (no energy efficiency)
+#   R1  — Moderate energy efficiency (pre-processed via Ramirez-Sanchez et al. 2022)
+#   R2  — Aggressive energy efficiency (pre-processed, 12% reduction across 16 sectors)
+#
+# Energy policies available at runtime:
+#   energy_efficiency            — coefficient-based EE applied to a load profile
+#   demand_response              — shifts peak demand hours to low-demand window
+#   local_marginal_price_optimization — smart charging via LMP signal
+
+# ─── Paper scenarios (Table 2) ───────────────────────────────────────────────
+
+# Scenario 1: Baseline + EVs (no policy)
+scenario_1:
+  name:
+    scenario_1
+  parameters:
+    baseline_load_profile:
+        BAU
+
+# Scenario 2: Baseline w/ moderate EE + EVs
+scenario_2:
+  name:
+    scenario_2
+  parameters:
+    baseline_load_profile:
+        R1
+
+# Scenario 3: Baseline + EVs + Demand Response (applied to base load)
+scenario_3:
+  name:
+    scenario_3
+  parameters:
+    baseline_load_profile:
+        BAU
+    energy_policies:
+      demand_response:
+        dr_n_to_transfer: 4
+        dr_window_size: 24
+        target: base_load_profile
+
+# Scenario 4: Baseline + EVs via LMP smart charging (100% participation)
+scenario_4:
+  name:
+    scenario_4
+  parameters:
+    baseline_load_profile:
+        BAU
+    energy_policies:
+      local_marginal_price_optimization:
+        pct_evs_charging: 1.0
+        l2_reg_coeff: 0.5
+        lmp_relevant_hours:
+          home: [0, 1, 2, 3, 4, 5, 6, 20, 21, 22, 23]
+          work: [11, 12, 13, 14, 15]
+          social: []
+
+# Scenario 5: Moderate EE + DR + 50% EVs standard / 50% EVs via LMP
+scenario_5:
+  name:
+    scenario_5
+  parameters:
+    baseline_load_profile:
+        R1
+    energy_policies:
+      demand_response:
+        dr_n_to_transfer: 4
+        dr_window_size: 24
+        target: base_load_profile
+      local_marginal_price_optimization:
+        pct_evs_charging: 0.5
+        l2_reg_coeff: 0.5
+        lmp_relevant_hours:
+          home: [0, 1, 2, 3, 4, 5, 6, 20, 21, 22, 23]
+          work: [11, 12, 13, 14, 15]
+          social: []
+
+# Scenario 6: Moderate EE + DR on total load + all EVs via LMP
+scenario_6:
+  name:
+    scenario_6
+  parameters:
+    baseline_load_profile:
+        R1
+    energy_policies:
+      demand_response:
+        dr_n_to_transfer: 4
+        dr_window_size: 24
+        target: total_load_profile
+      local_marginal_price_optimization:
+        pct_evs_charging: 1.0
+        l2_reg_coeff: 0.5
+        lmp_relevant_hours:
+          home: [0, 1, 2, 3, 4, 5, 6, 20, 21, 22, 23]
+          work: [11, 12, 13, 14, 15]
+          social: []
+
+# Scenario 7: Extreme case — all EVs charge simultaneously at peak (19:00)
+scenario_7:
+  name:
+    scenario_7
+  parameters:
+    baseline_load_profile:
+        BAU
+    ev_charging_hours:
+        '19:00'
+
+# ─── Supplementary scenarios (Table S4) — aggressive EE baseline (R2) ────────
+
+# Scenario 8: Aggressive EE baseline + EVs (no additional policy)
+scenario_8:
+  name:
+    scenario_8
+  parameters:
+    baseline_load_profile:
+        R2
+
+# Scenario 9: Aggressive EE + DR + 50% EVs standard / 50% EVs via LMP
+scenario_9:
+  name:
+    scenario_9
+  parameters:
+    baseline_load_profile:
+        R2
+    energy_policies:
+      demand_response:
+        dr_n_to_transfer: 4
+        dr_window_size: 24
+        target: base_load_profile
+      local_marginal_price_optimization:
+        pct_evs_charging: 0.5
+        l2_reg_coeff: 0.5
+        lmp_relevant_hours:
+          home: [0, 1, 2, 3, 4, 5, 6, 20, 21, 22, 23]
+          work: [11, 12, 13, 14, 15]
+          social: []
+
+# Scenario 10: Aggressive EE + DR on total load + all EVs via LMP
+scenario_10:
+  name:
+    scenario_10
+  parameters:
+    baseline_load_profile:
+        R2
+    energy_policies:
+      demand_response:
+        dr_n_to_transfer: 4
+        dr_window_size: 24
+        target: total_load_profile
+      local_marginal_price_optimization:
+        pct_evs_charging: 1.0
+        l2_reg_coeff: 0.5
+        lmp_relevant_hours:
+          home: [0, 1, 2, 3, 4, 5, 6, 20, 21, 22, 23]
+          work: [11, 12, 13, 14, 15]
+          social: []
+
+# ─── Runtime EE policy scenario ───────────────────────────────────────────────
+# Scenario 11: BAU + runtime energy_efficiency policy (5% reduction, all hours)
+# NOTE: This uses the Python-based EE policy (approach #2 in models.py), NOT
+# the pre-processed R1/R2 baselines. This scenario exercises the code path and
+# allows comparison with Scenario 2 (R1 baseline, pre-processed moderate EE).
+scenario_11:
+  name:
+    scenario_11
+  parameters:
+    baseline_load_profile:
+        BAU
+    energy_policies:
+      energy_efficiency:
+        energy_efficiency_coeff: 0.95
+        energy_efficiency_hours: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+        target: base_load_profile

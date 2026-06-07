@@ -1,0 +1,10 @@
+# Core dependencies for EV Load Profile Analysis
+# Updated to latest stable versions (as of 2024)
+pandas>=2.0.0
+numpy>=1.24.0
+pyyaml>=6.0
+timestring>=0.1.0
+cvxpy>=1.4.0
+pytz>=2024.1
+pydantic>=2.0.0
+

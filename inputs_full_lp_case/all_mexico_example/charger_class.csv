@@ -1,0 +1,4 @@
+name,prop_charge,avg_kw
+home,0.85,1.4
+work,0.075,7
+social,0.075,20

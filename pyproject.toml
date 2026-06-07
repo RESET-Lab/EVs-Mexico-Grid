@@ -1,0 +1,112 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ev-load-profile-analysis"
+version = "1.0.0"
+description = "A Python toolkit for analyzing the impact of electric vehicle growth and policy simulations on electricity load profiles"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Josué Maldonado", email = ""},
+    {name = "Apollo Jain"},
+    {name = "Sergio Castellanos"},
+]
+keywords = ["electric vehicles", "load profiles", "energy policy", "grid analysis", "mexico"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "pandas>=2.0.0",
+    "numpy>=1.24.0",
+    "pyyaml>=6.0",
+    "timestring>=0.1.0",
+    "cvxpy>=1.4.0",
+    "pytz>=2024.1",
+    "pydantic>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=4.1.0",
+    "flake8>=7.0.0",
+    "black>=24.0.0",
+    "mypy>=1.8.0",
+]
+jupyter = [
+    "jupyter>=1.1.0",
+    "ipykernel>=6.29.0",
+]
+
+[project.scripts]
+ev-analysis = "run_ev_analysis:run"
+
+[tool.setuptools]
+# This project has modules in the root directory, not a package structure
+# We'll use py-modules to specify the modules, or let setuptools auto-discover
+py-modules = [
+    "analysis_utils",
+    "classes",
+    "create_lps",
+    "create_scenarios",
+    "daylight_savings_correction",
+    "ev_load_profile_analysis",
+    "ev_prof_and_charger_lp",
+    "general_utils",
+    "growth_utils",
+    "lmp_utils",
+    "logging_config",
+    "policy_utils",
+    "run_ev_analysis",
+    "scenario_processing",
+    "test_compatibility",
+    "unit_tests",
+    "utils",
+]
+
+[tool.setuptools.package-data]
+"*" = ["*.yaml", "*.yml"]
+
+[tool.black]
+line-length = 100
+target-version = ['py310', 'py311', 'py312']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | venv
+  | __pycache__
+  | outputs
+)/
+'''
+
+[tool.pytest.ini_options]
+testpaths = ["."]
+python_files = ["test_*.py", "*_test.py", "unit_tests.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --cov=. --cov-report=html --cov-report=term"
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
+

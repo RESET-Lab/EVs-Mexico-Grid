@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite both the paper and the software."
+type: software
+title: "EVs-Mexico: EV Load Profile Analysis for Mexico's Electricity Grid"
+abstract: >
+  Python toolkit for quantifying the impact of electric vehicle growth and
+  policy simulations on electricity load profiles across 18 Mexican cities,
+  2020–2040. Reproduces all results from Maldonado et al., Energy Policy 2024.
+authors:
+  - family-names: Maldonado
+    given-names: Josué
+    affiliation: "Instituto Tecnológico de Monterrey"
+    orcid: ""
+  - family-names: Jain
+    given-names: Apollo
+    affiliation: "University of California, Berkeley"
+  - family-names: Castellanos
+    given-names: Sergio
+    affiliation: "The University of Texas at Austin"
+repository-code: "https://github.com/RESET-Lab/EVs-Mexico"
+license: MIT
+version: "1.0.0"
+date-released: "2024-01-01"
+keywords:
+  - electric vehicles
+  - load profiles
+  - energy policy
+  - Mexico
+  - smart charging
+  - demand response
+
+preferred-citation:
+  type: article
+  title: "Assessing the impact of electric vehicles in Mexico's electricity sector and supporting policies"
+  authors:
+    - family-names: Maldonado
+      given-names: Josué
+      affiliation: "Instituto Tecnológico de Monterrey"
+    - family-names: Jain
+      given-names: Apollo
+      affiliation: "University of California, Berkeley"
+    - family-names: Castellanos
+      given-names: Sergio
+      affiliation: "The University of Texas at Austin"
+  journal: "Energy Policy"
+  volume: 191
+  year: 2024
+  article-number: "114152"
+  doi: "10.1016/j.enpol.2024.114152"
+  url: "https://doi.org/10.1016/j.enpol.2024.114152"

@@ -1,0 +1,64 @@
+# Output files (keep directory placeholder, ignore generated content)
+outputs/*
+outputs/**/*
+!outputs/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Logs
+*.log
+logs/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Pickle files
+*.pkl
+__pycache__/
+*.pyc
+validation_backups/
+validation_reports/
+
+# Paper PDF (copyrighted by publisher — link to DOI instead)
+*.pdf
+
+# Git internals
+FETCH_HEAD
